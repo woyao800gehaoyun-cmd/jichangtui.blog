@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /tmp/
+Disallow: /*?s=
+Disallow: /*?search=
+
+Sitemap: https://jichangtui.blog/sitemap.xml

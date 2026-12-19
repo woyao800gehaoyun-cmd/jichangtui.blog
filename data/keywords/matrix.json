@@ -1,0 +1,41 @@
+{
+  "updatedAt": "2026-12-19",
+  "clusters": [
+    {
+      "cluster": "核心年度与榜单",
+      "pillar": "/ranking/",
+      "keywords": ["2026机场推荐", "2027机场推荐", "机场排行榜", "梯子推荐", "稳定机场推荐", "性价比机场推荐", "便宜机场推荐", "高速机场推荐"],
+      "pages": ["/ranking/", "/ranking/2026", "/ranking/2027", "/ranking/stable", "/ranking/value", "/ranking/budget", "/ranking/high-speed", "/ranking/ladder-guide", "/ranking/methodology"]
+    },
+    {
+      "cluster": "机场品牌档案与深度测评",
+      "pillar": "/airport/",
+      "keywords": ["机场数据库", "机场品牌测评", "边缘节点机场", "光年梯机场", "极连云机场", "快狸机场", "速界机场", "可信云机场"],
+      "pages": ["/airport/", "/airport/bianyuanjiedian", "/airport/guangnianti", "/airport/jilianyun", "/airport/kuaili", "/airport/sujie", "/airport/kexinyun", "/review/", "/comparison/"]
+    },
+    {
+      "cluster": "线路类型专题",
+      "pillar": "/routes/",
+      "keywords": ["中转机场", "BGP机场", "直连机场", "IEPL机场", "IPLC机场", "专线机场"],
+      "pages": ["/routes/", "/routes/transit", "/routes/bgp", "/routes/direct", "/routes/iepl", "/routes/iplc", "/routes/dedicated", "/routes/transit-vs-direct", "/routes/bgp-vs-transit", "/routes/iepl-vs-iplc", "/routes/route-selection"]
+    },
+    {
+      "cluster": "协议与内核专题",
+      "pillar": "/protocols/",
+      "keywords": ["SS机场", "SSR机场", "V2Ray机场", "Trojan机场", "Shadowsocks机场", "VMess机场", "VLESS机场", "Hysteria2机场", "TUIC机场", "sing-box机场"],
+      "pages": ["/protocols/", "/protocols/ss", "/protocols/ssr", "/protocols/v2ray", "/protocols/trojan", "/protocols/shadowsocks", "/protocols/vmess", "/protocols/vless", "/protocols/hysteria2", "/protocols/tuic", "/protocols/sing-box", "/protocols/ss-vs-ssr", "/protocols/v2ray-vs-trojan", "/protocols/vless-vs-vmess", "/protocols/sing-box-vs-mihomo"]
+    },
+    {
+      "cluster": "跨平台客户端中心",
+      "pillar": "/clients/",
+      "keywords": ["Clash机场", "Clash Verge Rev", "V2RayN", "Shadowrocket机场", "Quantumult X", "Stash", "v2rayNG", "Linux代理客户端"],
+      "pages": ["/clients/", "/clients/clash", "/clients/windows/", "/clients/macos/", "/clients/android/", "/clients/ios/", "/clients/linux/"]
+    },
+    {
+      "cluster": "IP 质量与选购知识",
+      "pillar": "/ip/",
+      "keywords": ["原生IP机场", "家宽IP机场", "住宅IP机场", "静态住宅IP", "ISP IP", "机场怎么买", "流量倍率", "机场和VPN区别"],
+      "pages": ["/ip/", "/ip/native-ip", "/ip/home-broadband-ip", "/ip/residential-vs-datacenter", "/ip/isp-ip", "/ip/how-to-identify-ip", "/ip/ip-quality-impact", "/guides/", "/knowledge/", "/faq/"]
+    }
+  ]
+}

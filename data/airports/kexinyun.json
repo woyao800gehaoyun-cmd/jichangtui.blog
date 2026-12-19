@@ -1,0 +1,147 @@
+{
+  "id": "kexinyun",
+  "name": "可信云",
+  "slug": "kexinyun",
+  "status": "active",
+  "featured": true,
+  "ranking": 6,
+  "tagline": "¥15/月 60G 起步，等比月付阶梯最高至 1.2T/月（优惠码 kxy80）",
+  "description": "可信云提供规整的五档月付体系：月付小包（¥15/60G）、基础版（¥25/150G）、标准版（¥50/300G）、专业版（¥100/600G）以及旗舰版（¥200/1.2T），均为打折前标价。在 ¥15 起步档中给出 60G 流量，并且最高提供单月 1.2T 的超大流量档位，适合注重清晰等比定价的用户。",
+  "officialUrl": "https://everett7623.kosingaff.com/#/?code=4PQnpXx6",
+  "registerUrl": "https://everett7623.kosingaff.com/#/?code=4PQnpXx6",
+  "promotionCode": "kxy80",
+  "promotionNote": "结算页可填写优惠码 kxy80，具体折扣幅度与适用范围以官网结账页实时显示为准。",
+  "routeTypes": ["待核实"],
+  "routeVerificationNote": "底层线路架构待核实。",
+  "protocols": ["待核实（支持主流订阅格式）"],
+  "protocolVerificationNote": "支持主流客户端订阅链接导入，底层协议清单待核实。",
+  "regions": ["待核实"],
+  "regionVerificationNote": "节点地区分布以官网面板实时展示为准。",
+  "ipTypes": ["待核实"],
+  "ipVerificationNote": "原生 IP / 家宽 IP / 住宅 IP 属性待核实。",
+  "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN", "v2rayNG", "Stash", "sing-box"],
+  "platforms": ["Windows", "macOS", "Android", "iOS", "Linux"],
+  "packages": [
+    {
+      "id": "kxy-lite-monthly",
+      "name": "月付小包",
+      "priceCny": 15,
+      "priceLabel": "¥15 / 月（打折前）",
+      "trafficGb": 60,
+      "trafficLabel": "60G / 月",
+      "billingCycle": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": null,
+      "validity": "30 天",
+      "notes": "¥15 起步档位给出 60G，比常见 ¥15/50G 略高 20%。",
+      "source": "品牌公开套餐报价单（2026-12-19 核对）"
+    },
+    {
+      "id": "kxy-basic-monthly",
+      "name": "基础版",
+      "priceCny": 25,
+      "priceLabel": "¥25 / 月（打折前）",
+      "trafficGb": 150,
+      "trafficLabel": "150G / 月",
+      "billingCycle": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": null,
+      "validity": "30 天",
+      "featured": true,
+      "notes": "¥25/月 提供 150G，折合每 100G 约 ¥16.67（打折前）。",
+      "source": "品牌公开套餐报价单（2026-12-19 核对）"
+    },
+    {
+      "id": "kxy-standard-monthly",
+      "name": "标准版",
+      "priceCny": 50,
+      "priceLabel": "¥50 / 月（打折前）",
+      "trafficGb": 300,
+      "trafficLabel": "300G / 月",
+      "billingCycle": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": null,
+      "validity": "30 天",
+      "source": "品牌公开套餐报价单（2026-12-19 核对）"
+    },
+    {
+      "id": "kxy-pro-monthly",
+      "name": "专业版",
+      "priceCny": 100,
+      "priceLabel": "¥100 / 月（打折前）",
+      "trafficGb": 600,
+      "trafficLabel": "600G / 月",
+      "billingCycle": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": null,
+      "validity": "30 天",
+      "source": "品牌公开套餐报价单（2026-12-19 核对）"
+    },
+    {
+      "id": "kxy-flagship-monthly",
+      "name": "旗舰版",
+      "priceCny": 200,
+      "priceLabel": "¥200 / 月（打折前）",
+      "trafficGb": 1228,
+      "trafficLabel": "1.2T / 月",
+      "billingCycle": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": null,
+      "validity": "30 天",
+      "notes": "已收录品牌中单月最高 1.2T 流量档位。",
+      "source": "品牌公开套餐报价单（2026-12-19 核对）"
+    }
+  ],
+  "billingCycles": ["monthly"],
+  "minMonthlyPriceCny": 15,
+  "maxMonthlyTrafficGb": 1228,
+  "refundPolicy": null,
+  "deviceLimit": null,
+  "freeTrialPolicy": "暂无公开免费试用，可通过 ¥15/月 60G 月付小包配合优惠码 kxy80 进行低门槛验证。",
+  "strengths": [
+    "¥15/月 60G 与 ¥25/月 150G 在低中档位容量表现亮眼",
+    "从 150G 到 1.2T 采用严格的等比定价，规则透明无套路",
+    "提供最高 1.2T/月 的超大流量月付档位，支持优惠码 kxy80"
+  ],
+  "considerations": [
+    "高档位采用线性等比计价，没有出现大流量单价递减，600G/1.2T 总价偏高",
+    "暂未收录年付小包或不限时流量包",
+    "底层线路、节点倍率、设备上限与退款政策待核实"
+  ],
+  "bestFor": [
+    "月消耗 60G–150G、希望 ¥15–¥25 月付获得更高流量容量的用户",
+    "单月需要突破 1T、达到 1.2T 级别的超重度流量用户"
+  ],
+  "useCases": [
+    "入门低门槛 60G 日常轻度使用",
+    "¥25/150G 主力月付方案",
+    "1.2T 超大容量单月需求"
+  ],
+  "faq": [
+    {
+      "q": "可信云的基础版 ¥25/150G 适合什么人群？",
+      "a": "适合每月消耗 100G–150G、觉得 100G 略显紧张但又用不到 300G 的日常主力用户，可叠加优惠码 kxy80。"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-19",
+      "summary": "完成可信云品牌建档，录入五档月付打折前公开报价、注册链接及优惠码 kxy80。"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "sources": [
+    {
+      "label": "可信云官方套餐报价核对",
+      "type": "official_pricing",
+      "checkedAt": "2026-12-19",
+      "note": "核对 5 档月付打折前价格与优惠码 kxy80"
+    }
+  ],
+  "verificationStatus": "partial"
+}

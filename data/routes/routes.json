@@ -1,0 +1,8 @@
+[
+  { "id": "transit", "name": "中转机场", "link": "/routes/transit", "summary": "通过国内入口节点承接本地流量再转发至境外落地机，显著改善晚高峰直连丢包问题。" },
+  { "id": "bgp", "name": "BGP 机场", "link": "/routes/bgp", "summary": "入口采用多线 BGP 机房接入电信、联通、移动三大运营商，提升跨网段连通一致性。" },
+  { "id": "direct", "name": "直连机场", "link": "/routes/direct", "summary": "用户本地网络直接连接境外服务器，成本最低，但高峰期体验高度依赖本地运营商国际出口质量。" },
+  { "id": "iepl", "name": "IEPL 专线机场", "link": "/routes/iepl", "summary": "基于国际以太网专线承载跨境传输，延迟与抖动控制更稳定，通常对应更高带宽成本与套餐门槛。" },
+  { "id": "iplc", "name": "IPLC 专线机场", "link": "/routes/iplc", "summary": "国际私用出租线路，点对点二层传输不过公网拥堵路由，适合对稳定性与低延迟要求高的用户。" },
+  { "id": "dedicated", "name": "专线机场综合指南", "link": "/routes/dedicated", "summary": "解析专线机场的真实成本结构、常见营销话术辨别方法与合理预算分配。" }
+]

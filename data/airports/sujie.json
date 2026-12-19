@@ -1,0 +1,144 @@
+{
+  "id": "sujie",
+  "name": "速界",
+  "slug": "sujie",
+  "status": "active",
+  "featured": true,
+  "ranking": 5,
+  "tagline": "¥15/月 起步，130G/260G/550G 冗余流量设计缓解月底焦虑（优惠码 sujie888）",
+  "description": "速界同样采用五档纯月付方案，起步档为 ¥15/月 50G（打折前）。其差异化亮点在于中高端档位采用了 130G、260G、550G 的非整数冗余容量设计，比常规 100G、200G、500G 多出 10%–30% 的缓冲余量，对经常在月底略超整百流量线的用户较为贴心。",
+  "officialUrl": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+  "registerUrl": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+  "promotionCode": "sujie888",
+  "promotionNote": "结算页支持输入优惠码 sujie888，具体折后金额以官网结算页为准。",
+  "routeTypes": ["待核实"],
+  "routeVerificationNote": "底层线路架构待核实。",
+  "protocols": ["待核实（支持主流订阅格式）"],
+  "protocolVerificationNote": "支持主流客户端订阅链接导入，底层协议清单待核实。",
+  "regions": ["待核实"],
+  "regionVerificationNote": "具体节点地区列表以官网用户面板为准。",
+  "ipTypes": ["待核实"],
+  "ipVerificationNote": "原生 IP / 住宅 IP / 家宽 IP 属性待核实。",
+  "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN", "v2rayNG", "Stash", "sing-box"],
+  "platforms": ["Windows", "macOS", "Android", "iOS", "Linux"],
+  "packages": [
+    {
+      "id": "sj-basic-monthly",
+      "name": "基础套餐",
+      "priceCny": 15,
+      "priceLabel": "¥15 / 月（打折前）",
+      "trafficGb": 50,
+      "trafficLabel": "50G / 月",
+      "billingCycle": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": null,
+      "validity": "30 天",
+      "source": "品牌公开套餐报价单（2026-12-19 核对）"
+    },
+    {
+      "id": "sj-jisu-monthly",
+      "name": "极速版",
+      "priceCny": 25,
+      "priceLabel": "¥25 / 月（打折前）",
+      "trafficGb": 130,
+      "trafficLabel": "130G / 月",
+      "billingCycle": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": null,
+      "validity": "30 天",
+      "featured": true,
+      "notes": "相比常见 100G 档位多出 30G 冗余缓冲，适合月均 100G–130G 用户。",
+      "source": "品牌公开套餐报价单（2026-12-19 核对）"
+    },
+    {
+      "id": "sj-chaosu-monthly",
+      "name": "超速版",
+      "priceCny": 50,
+      "priceLabel": "¥50 / 月（打折前）",
+      "trafficGb": 260,
+      "trafficLabel": "260G / 月",
+      "billingCycle": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": null,
+      "validity": "30 天",
+      "source": "品牌公开套餐报价单（2026-12-19 核对）"
+    },
+    {
+      "id": "sj-guangsu-monthly",
+      "name": "光速版",
+      "priceCny": 99,
+      "priceLabel": "¥99 / 月（打折前）",
+      "trafficGb": 550,
+      "trafficLabel": "550G / 月",
+      "billingCycle": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": null,
+      "validity": "30 天",
+      "source": "品牌公开套餐报价单（2026-12-19 核对）"
+    },
+    {
+      "id": "sj-yueqian-monthly",
+      "name": "跃迁版",
+      "priceCny": 200,
+      "priceLabel": "¥200 / 月（打折前）",
+      "trafficGb": 1024,
+      "trafficLabel": "1T / 月",
+      "billingCycle": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": null,
+      "validity": "30 天",
+      "source": "品牌公开套餐报价单（2026-12-19 核对）"
+    }
+  ],
+  "billingCycles": ["monthly"],
+  "minMonthlyPriceCny": 15,
+  "maxMonthlyTrafficGb": 1024,
+  "refundPolicy": null,
+  "deviceLimit": null,
+  "freeTrialPolicy": "暂无公开免费试用，可通过 ¥15/月 基础套餐配合优惠码 sujie888 进行验证。",
+  "strengths": [
+    "极速版（130G）、超速版（260G）、光速版（550G）均带额外冗余配额，实用性高",
+    "¥15/月 50G 门槛友好，配合优惠码 sujie888 易于月付试水",
+    "五档覆盖从 50G 到 1T 的完整月付跨度"
+  ],
+  "considerations": [
+    "260G（¥50/月）与 1T（¥200/月）打折前单价高于同流量段的极连云与快狸",
+    "暂未收录年付小包或不限时流量包",
+    "底层线路、节点倍率、设备上限与退款条款待核实"
+  ],
+  "bestFor": [
+    "每月固定用掉 105G–130G、经常刚好超出 100G 门槛的日常月付用户",
+    "倾向按月灵活续费、不愿长期预付的个人用户"
+  ],
+  "useCases": [
+    "个人多终端日常办公与视频播放",
+    "避免 100G 档位月底告急的弹性月付主力"
+  ],
+  "faq": [
+    {
+      "q": "速界 130G / 260G / 550G 流量会结转到下个月吗？",
+      "a": "已核验资料显示为每月重置周期，当月未用完流量通常不结转，具体计费细则以官网服务条款为准。"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-19",
+      "summary": "完成速界品牌建档，录入五档月付打折前公开报价、注册链接及优惠码 sujie888。"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "sources": [
+    {
+      "label": "速界官方套餐报价核对",
+      "type": "official_pricing",
+      "checkedAt": "2026-12-19",
+      "note": "核对 5 档月付打折前价格与优惠码 sujie888"
+    }
+  ],
+  "verificationStatus": "partial"
+}

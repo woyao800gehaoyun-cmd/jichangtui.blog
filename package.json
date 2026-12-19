@@ -1,0 +1,28 @@
+{
+  "name": "jichangtui-blog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "jichangtui.blog — 2026—2027机场推荐与梯子推荐旗舰指南",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs && node scripts/generate-sitemap.mjs && npx pagefind --site .vitepress/dist --output-subdir pagefind",
+    "preview": "vitepress preview docs",
+    "typecheck": "tsc --noEmit",
+    "sitemap": "node scripts/generate-sitemap.mjs",
+    "indexnow": "node scripts/generate-indexnow.mjs",
+    "audit": "node scripts/audit-seo.mjs",
+    "audit:content": "node scripts/audit-content.mjs",
+    "audit:links": "node scripts/audit-links.mjs",
+    "audit:data": "node scripts/audit-data.mjs",
+    "audit:all": "npm run audit:data && npm run audit:links && npm run audit:content && npm run audit"
+  },
+  "dependencies": {
+    "vitepress": "^1.6.3",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "pagefind": "^1.3.0",
+    "typescript": "^5.8.2"
+  }
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "clash-verge-rev",
+    "name": "Clash Verge Rev",
+    "platforms": ["Windows", "macOS", "Linux"],
+    "core": "Mihomo (Clash.Meta)",
+    "license": "开源免费",
+    "link": "/clients/windows/clash-verge-rev",
+    "summary": "当前桌面端维护最活跃的 Clash 生态图形界面客户端，基于 Tauri 与 Mihomo 内核，支持 TUN 模式、规则分流与主流机场订阅。",
+    "checkedAt": "2026-12-19"
+  },
+  {
+    "id": "v2rayn",
+    "name": "v2rayN",
+    "platforms": ["Windows", "Linux", "macOS"],
+    "core": "Xray-core / sing-box",
+    "license": "开源免费",
+    "link": "/clients/windows/v2rayn",
+    "summary": "Windows 平台历史最悠久、协议兼容性极广的多内核客户端，原生支持 VLESS、VMess、Trojan、SS、Hysteria2 与 TUIC。",
+    "checkedAt": "2026-12-19"
+  },
+  {
+    "id": "shadowrocket",
+    "name": "Shadowrocket（小火箭）",
+    "platforms": ["iOS", "iPadOS", "macOS (Apple Silicon)"],
+    "core": "自研闭源内核",
+    "license": "App Store 一次性付费",
+    "link": "/clients/ios/shadowrocket",
+    "summary": "iOS 端普及率最高的代理客户端，支持扫码与一键导入机场订阅，轻量直观，兼容绝大多数主流与新兴协议。",
+    "checkedAt": "2026-12-19"
+  },
+  {
+    "id": "quantumult-x",
+    "name": "Quantumult X",
+    "platforms": ["iOS", "iPadOS", "macOS"],
+    "core": "自研闭源内核",
+    "license": "App Store 一次性付费",
+    "link": "/clients/ios/quantumult-x",
+    "summary": "面向进阶 iOS 用户的分流与脚本化网络工具，支持丰富的重写、MitM 与策略组配置。",
+    "checkedAt": "2026-12-19"
+  },
+  {
+    "id": "stash",
+    "name": "Stash",
+    "platforms": ["iOS", "macOS", "tvOS"],
+    "core": "Clash 规则兼容内核",
+    "license": "App Store 付费",
+    "link": "/clients/ios/stash",
+    "summary": "在苹果生态中完整兼容 Clash YAML 配置文件的现代化客户端，支持覆写脚本与多端配置迁移。",
+    "checkedAt": "2026-12-19"
+  },
+  {
+    "id": "v2rayng",
+    "name": "v2rayNG",
+    "platforms": ["Android"],
+    "core": "Xray-core",
+    "license": "开源免费",
+    "link": "/clients/android/v2rayng",
+    "summary": "Android 平台轻量稳定的经典客户端，界面简洁、耗电控制佳，支持扫码与标准订阅链接更新。",
+    "checkedAt": "2026-12-19"
+  },
+  {
+    "id": "flclash",
+    "name": "FlClash / Clash Meta for Android",
+    "platforms": ["Android", "Windows", "macOS", "Linux"],
+    "core": "Mihomo (Clash.Meta)",
+    "license": "开源免费",
+    "link": "/clients/android/clash-meta",
+    "summary": "基于 Mihomo 内核的跨平台与移动端客户端，适合习惯 Clash 规则分流与节点测速的安卓用户。",
+    "checkedAt": "2026-12-19"
+  },
+  {
+    "id": "sing-box",
+    "name": "sing-box",
+    "platforms": ["Linux", "Windows", "macOS", "Android", "iOS"],
+    "core": "sing-box 通用内核",
+    "license": "开源免费",
+    "link": "/clients/linux/sing-box",
+    "summary": "面向全平台的新一代通用代理内核，原生支持 Hysteria2、TUIC、VLESS Reality、ShadowTLS 等现代协议。",
+    "checkedAt": "2026-12-19"
+  }
+]

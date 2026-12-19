@@ -1,0 +1,98 @@
+{
+  "id": "bianyuanjiedian",
+  "name": "边缘节点",
+  "slug": "bianyuanjiedian",
+  "status": "active",
+  "featured": true,
+  "ranking": 1,
+  "tagline": "精简单一月付结构，¥25/月 100G 清晰透明（支持优惠码 xk808）",
+  "description": "边缘节点定位偏向克制、直观的固定月付网络服务，公开主推 ¥25/月 100G 基础套餐（打折前），不以繁复的多层捆绑套餐增加选购成本。对于习惯每月固定用量、注重决策效率和清晰账单的个人用户与开发者而言，边缘节点提供了直接明了的月付入口，并可在结算页配合优惠码 xk808 使用。",
+  "officialUrl": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "registerUrl": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "promotionCode": "xk808",
+  "promotionNote": "结算页可填写优惠码 xk808，具体折扣幅度与适用周期以官网结算页实时显示为准。",
+  "routeTypes": ["待核实"],
+  "routeVerificationNote": "底层线路架构（中转/BGP/IEPL/IPLC 或直连比例）尚未获得公开技术文档核验，暂标记为待核实。",
+  "protocols": ["待核实（支持主流订阅格式）"],
+  "protocolVerificationNote": "公开资料确认兼容主流客户端订阅导入，具体底层协议组合（SS/Trojan/VMess/VLESS/Hysteria2）待核实。",
+  "regions": ["待核实"],
+  "regionVerificationNote": "具体节点国家与可用区数量会动态维护，请注册登录后以用户面板节点列表为准。",
+  "ipTypes": ["待核实"],
+  "ipVerificationNote": "是否包含原生 IP、家宽 IP 或住宅 IP 节点待核实，本站不作未经证实的流媒体或 IP 归属承诺。",
+  "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN", "v2rayNG", "Stash", "sing-box"],
+  "platforms": ["Windows", "macOS", "Android", "iOS", "Linux"],
+  "packages": [
+    {
+      "id": "byjd-basic-monthly",
+      "name": "基础套餐",
+      "priceCny": 25,
+      "priceLabel": "¥25 / 月（打折前）",
+      "trafficGb": 100,
+      "trafficLabel": "100G / 月",
+      "billingCycle": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": null,
+      "validity": "30 天",
+      "featured": true,
+      "notes": "已核验公开主推档位，结算可填优惠码 xk808；其余高阶档位以官网实时套餐页为准。",
+      "source": "品牌公开套餐报价单（2026-12-19 核对）"
+    }
+  ],
+  "billingCycles": ["monthly"],
+  "minMonthlyPriceCny": 25,
+  "maxMonthlyTrafficGb": 100,
+  "refundPolicy": null,
+  "deviceLimit": null,
+  "freeTrialPolicy": "暂未公开免费试用政策，建议先按单月套餐并配合优惠码验证本地网络环境。",
+  "strengths": [
+    "套餐结构高度精简，¥25/月 100G 规则直观，减少在十几档套餐中反复比价的决策负担",
+    "按月重置周期清晰，适合不愿一次性绑定年付的稳健型用户",
+    "提供可用结算优惠码 xk808，实际月付成本可进一步下探",
+    "支持 Clash、Shadowrocket、v2rayN、sing-box 等常见跨平台订阅客户端"
+  ],
+  "considerations": [
+    "打折前 ¥25/月 的起步门槛高于 ¥15–¥18 入门档品牌，小额试错成本略高",
+    "当前已核验公开档位仅有基础月付一档，暂未收录年付小包或不限时流量包",
+    "底层线路类型、节点倍率规则、同时在线设备上限与退款条款仍待核实"
+  ],
+  "bestFor": [
+    "每月稳定消耗 60G–100G、偏好极简月付规则的上班族、研究者与软件开发者",
+    "已有主力线路、希望新增一条独立品牌备用通道的多机场组合用户"
+  ],
+  "useCases": [
+    "日常技术文档检索与 GitHub / 学术文献访问",
+    "多端固定月付办公与跨平台客户端同步",
+    "作为双机场冗余架构中的主力或备用月付通道"
+  ],
+  "faq": [
+    {
+      "q": "边缘节点基础套餐 100G 流量如何计算周期？",
+      "a": "已核验资料显示基础套餐为 100G / 月，有效期 30 天，按月重置；是否按账单日重置及具体节点倍率以官网面板说明为准。"
+    },
+    {
+      "q": "边缘节点支持哪些系统和客户端？",
+      "a": "支持常见订阅链接导入，可在 Windows（Clash Verge Rev / v2rayN）、macOS（Clash Verge Rev / Stash）、Android（v2rayNG / FlClash）、iOS（Shadowrocket / Stash）与 Linux（sing-box / Mihomo）环境使用。"
+    },
+    {
+      "q": "边缘节点优惠码 xk808 在哪里填写？",
+      "a": "通过官方注册入口登录面板选择套餐后，在订单结算页面的优惠码输入框填入 xk808 并验证生效后再支付。"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-19",
+      "summary": "完成边缘节点品牌档案建档，核对 ¥25/月 100G 基础套餐（打折前）、官方注册入口及优惠码 xk808，未公开技术字段标记为待核实。"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "sources": [
+    {
+      "label": "边缘节点官方套餐报价核对",
+      "type": "official_pricing",
+      "checkedAt": "2026-12-19",
+      "note": "核对打折前标价、月度流量周期、注册链接与优惠码 xk808"
+    }
+  ],
+  "verificationStatus": "partial"
+}

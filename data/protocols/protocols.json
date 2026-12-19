@@ -1,0 +1,11 @@
+[
+  { "id": "ss", "name": "Shadowsocks (SS)", "category": "经典轻量", "link": "/protocols/ss", "summary": "基于 AEAD 加密的轻量代理协议，在中转/专线机场中至今仍具高吞吐与低开销优势。" },
+  { "id": "ssr", "name": "ShadowsocksR (SSR)", "category": "历史兼容", "link": "/protocols/ssr", "summary": "早期社区分支协议，已停止上游维护，现代机场推荐优先迁移至 SS-2022、Trojan 或 VLESS。" },
+  { "id": "v2ray", "name": "V2Ray / Xray", "category": "多协议平台", "link": "/protocols/v2ray", "summary": "模块化代理平台框架，承载 VMess、VLESS、XTLS Reality 等核心传输方案。" },
+  { "id": "trojan", "name": "Trojan", "category": "TLS 伪装", "link": "/protocols/trojan", "summary": "直接复用标准 HTTPS/TLS 通道进行流量封装，在主流中转与直连机场中兼容性极佳。" },
+  { "id": "vmess", "name": "VMess", "category": "V2Ray 传统", "link": "/protocols/vmess", "summary": "V2Ray 早期核心加密协议，广泛支持各类老旧与新式面板，依赖准确的客户端系统时间同步。" },
+  { "id": "vless", "name": "VLESS", "category": "现代轻量", "link": "/protocols/vless", "summary": "去冗余加密的轻量化协议，常与 TLS 或 Reality 搭配，降低移动端 CPU 消耗与握手延迟。" },
+  { "id": "hysteria2", "name": "Hysteria2", "category": "QUIC 弱网加速", "link": "/protocols/hysteria2", "summary": "基于 QUIC/UDP 与自研拥塞控制的现代协议，在跨洋高丢包直连环境下表现亮眼，需留意运营商 UDP QoS。" },
+  { "id": "tuic", "name": "TUIC", "category": "QUIC 低延迟", "link": "/protocols/tuic", "summary": "基于 QUIC 的 0-RTT 低延迟多路复用协议，强调原生 UDP 转发与连接复用效率。" },
+  { "id": "sing-box", "name": "sing-box 生态", "category": "通用内核", "link": "/protocols/sing-box", "summary": "统一 JSON 配置格式的新一代核心，逐步成为多协议机场客户端底层标准。" }
+]

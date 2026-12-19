@@ -1,0 +1,166 @@
+{
+  "id": "jilianyun",
+  "name": "极连云",
+  "slug": "jilianyun",
+  "status": "active",
+  "featured": true,
+  "ranking": 3,
+  "tagline": "月付最高 1T/月 仅 ¥122，兼顾年付小包与 600G 不限时（优惠码 JLY888）",
+  "description": "极连云在套餐结构上兼顾了宽广的流量跨度与灵活的计费周期：月付覆盖 100G、200G、500G 直至 1T，其中旗舰 500G（¥60/月）与尊享 1T（¥122/月）在已收录品牌的大流量段位具有突出的单价优势（均为打折前）；此外还提供 ¥96/年（60G/月）限时年付和 ¥399/600G 不限时包。",
+  "officialUrl": "https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW",
+  "registerUrl": "https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW",
+  "promotionCode": "JLY888",
+  "promotionNote": "结算页可填写优惠码 JLY888，具体折扣比例与生效条件以官网实时结算页为准。",
+  "routeTypes": ["待核实"],
+  "routeVerificationNote": "底层线路架构（中转/BGP/IEPL/IPLC）待核实，不作未经核验的专线背书。",
+  "protocols": ["待核实（支持主流订阅格式）"],
+  "protocolVerificationNote": "支持主流客户端订阅链接导入，具体协议清单待核实。",
+  "regions": ["待核实"],
+  "regionVerificationNote": "节点地区数量以官网面板实时展示为准。",
+  "ipTypes": ["待核实"],
+  "ipVerificationNote": "原生 IP / 住宅 IP / 家宽 IP 属性待核实。",
+  "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN", "v2rayNG", "Stash", "sing-box"],
+  "platforms": ["Windows", "macOS", "Android", "iOS", "Linux"],
+  "packages": [
+    {
+      "id": "jly-yearly-lite",
+      "name": "限时年付套餐",
+      "priceCny": 96,
+      "priceLabel": "¥96 / 年（打折前）",
+      "trafficGb": 60,
+      "trafficLabel": "60G / 月（年累计 720G）",
+      "billingCycle": "yearly",
+      "trafficPeriod": "每月重置 60G",
+      "multiplier": null,
+      "deviceLimit": null,
+      "validity": "365 天",
+      "notes": "月均约 ¥8（打折前），每月 60G 较常见 50G 年付小包略宽裕。",
+      "source": "品牌公开套餐报价单（2026-12-19 核对）"
+    },
+    {
+      "id": "jly-basic-monthly",
+      "name": "基础套餐",
+      "priceCny": 18,
+      "priceLabel": "¥18 / 月（打折前）",
+      "trafficGb": 100,
+      "trafficLabel": "100G / 月",
+      "billingCycle": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": null,
+      "validity": "30 天",
+      "source": "品牌公开套餐报价单（2026-12-19 核对）"
+    },
+    {
+      "id": "jly-advanced-monthly",
+      "name": "进阶套餐",
+      "priceCny": 32,
+      "priceLabel": "¥32 / 月（打折前）",
+      "trafficGb": 200,
+      "trafficLabel": "200G / 月",
+      "billingCycle": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": null,
+      "validity": "30 天",
+      "source": "品牌公开套餐报价单（2026-12-19 核对）"
+    },
+    {
+      "id": "jly-flagship-monthly",
+      "name": "旗舰套餐",
+      "priceCny": 60,
+      "priceLabel": "¥60 / 月（打折前）",
+      "trafficGb": 500,
+      "trafficLabel": "500G / 月",
+      "billingCycle": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": null,
+      "validity": "30 天",
+      "featured": true,
+      "notes": "打折前每 100G 折合 ¥12，在 500G 月付档位具备清晰单价优势。",
+      "source": "品牌公开套餐报价单（2026-12-19 核对）"
+    },
+    {
+      "id": "jly-supreme-monthly",
+      "name": "尊享套餐",
+      "priceCny": 122,
+      "priceLabel": "¥122 / 月（打折前）",
+      "trafficGb": 1024,
+      "trafficLabel": "1T / 月",
+      "billingCycle": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": null,
+      "validity": "30 天",
+      "notes": "在已收录品牌的 1T 月付档位中打折前标价最低。",
+      "source": "品牌公开套餐报价单（2026-12-19 核对）"
+    },
+    {
+      "id": "jly-onetime-600g",
+      "name": "不限时套餐",
+      "priceCny": 399,
+      "priceLabel": "¥399 / 不限时（打折前）",
+      "trafficGb": 600,
+      "trafficLabel": "600G（用完为止）",
+      "billingCycle": "one-time",
+      "trafficPeriod": "不限时，用完为止",
+      "multiplier": null,
+      "deviceLimit": null,
+      "validity": "用完为止",
+      "notes": "大容量不限时包，适合长期低频大储备需求，建议先月付体验后再考虑。",
+      "source": "品牌公开套餐报价单（2026-12-19 核对）"
+    }
+  ],
+  "billingCycles": ["monthly", "yearly", "one-time"],
+  "minMonthlyPriceCny": 18,
+  "maxMonthlyTrafficGb": 1024,
+  "refundPolicy": null,
+  "deviceLimit": null,
+  "freeTrialPolicy": "暂未公开免费试用，建议先选择 ¥18/月 基础套餐配合优惠码 JLY888 验证。",
+  "strengths": [
+    "500G（¥60/月）与 1T（¥122/月）大流量月付标价在同类品牌中更具成本优势",
+    "覆盖月付、年付（¥96/年 60G/月）与不限时（¥399/600G）三种完整形态",
+    "结算可使用优惠码 JLY888"
+  ],
+  "considerations": [
+    "不限时包总价 ¥399 偏高，不建议未经月付验证直接一次性投入",
+    "基础月付 ¥18/100G 相比同价位 120G 档位略少 20G",
+    "底层线路、节点倍率、设备上限与退款政策待核实"
+  ],
+  "bestFor": [
+    "每月消耗 500G 至 1T 的重度流媒体、远程开发或大文件同步用户",
+    "希望年付月均低于 ¥10 且每月拥有 60G 额度的轻量长期用户"
+  ],
+  "useCases": [
+    "高码率视频、云端同步与大容量开发镜像拉取",
+    "跨平台多终端主力流量承载",
+    "年度轻度检索与备用线路配置"
+  ],
+  "faq": [
+    {
+      "q": "极连云哪个档位单价最划算？",
+      "a": "按打折前公开标价折算，500G 旗舰档（¥60/月，约 ¥0.12/GB）和 1T 尊享档（¥122/月，约 ¥0.119/GB）在月付档位中单位流量成本最低；轻度用户则可评估 ¥96/年（60G/月）年付小包。"
+    },
+    {
+      "q": "极连云支持哪些客户端？",
+      "a": "支持标准订阅导入，兼容 Clash Verge Rev、v2rayN、Shadowrocket、v2rayNG、Stash 及 sing-box 等常见客户端。"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-19",
+      "summary": "完成极连云品牌建档，录入 6 档打折前公开套餐、注册入口及优惠码 JLY888。"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "sources": [
+    {
+      "label": "极连云官方套餐报价核对",
+      "type": "official_pricing",
+      "checkedAt": "2026-12-19",
+      "note": "核对 6 档打折前价格、流量周期与优惠码 JLY888"
+    }
+  ],
+  "verificationStatus": "partial"
+}
