@@ -46,13 +46,15 @@ function main() {
     }
   }
 
-  stats.sort((a, b) => b.count - a.count)
+  stats.sort((a, b) => a.count - b.count)
 
   console.log(`[audit:content] Total Markdown files (excl. home/404): ${stats.length}`)
   console.log(`[audit:content] Total effective prose chars: ${totalChars.toLocaleString()}`)
   console.log(`[audit:content] Average chars/article: ${Math.round(totalChars / Math.max(1, stats.length))}`)
+  console.log(`[audit:content] Shortest 8 articles:`)
+  stats.slice(0, 8).forEach((s) => console.log(`  - ${s.rel}: ${s.count} chars`))
   console.log(`[audit:content] Longest 5 articles:`)
-  stats.slice(0, 5).forEach((s) => console.log(`  - ${s.rel}: ${s.count} chars`))
+  stats.slice(-5).reverse().forEach((s) => console.log(`  - ${s.rel}: ${s.count} chars`))
 
   if (typoFiles.length > 0) {
     console.error(`[audit:content] Found forbidden typo 'liunx' in:`, typoFiles)

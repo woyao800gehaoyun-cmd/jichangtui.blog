@@ -8,20 +8,20 @@ import FaqAccordion from './FaqAccordion.vue'
 
 const scenarios = [
   {
-    title: '固定月付省心主力',
-    desc: '每月稳定 80G–120G，讨厌复杂阶梯，优先规则直观的月付方案。',
-    pick: '边缘节点 / 光年梯',
+    title: '稳定省心主力首选',
+    desc: '不想折腾节点、在意晚高峰流畅度与客服工单响应速度，一步到位选稳妥主力。',
+    pick: '光年梯 #1 / 极连云 #2',
     link: '/ranking/stable',
   },
   {
     title: '¥15 低门槛首次体验',
     desc: '想先花小额月付测试本地电信、联通或移动宽带的真实连通表现。',
-    pick: '快狸 / 速界 / 可信云',
+    pick: '快狸 #3 / 速界 #4 / 可信云 #6',
     link: '/ranking/budget',
   },
   {
-    title: '轻量年付或应急备用',
-    desc: '平时流量消耗低，希望年付月均不到 ¥10，或备一条不限时流量包防断联。',
+    title: '高性价比年付或不限时备用',
+    desc: '主推光年梯 ¥89/年小包与 ¥89/200G 不限时，或极连云首推 ¥96/年(60G/月)。',
     pick: '光年梯 / 极连云',
     link: '/guides/monthly-vs-yearly',
   },
@@ -48,12 +48,12 @@ const scenarios = [
 const comparisons = [
   {
     title: '六大机场套餐与价格全对比',
-    desc: '将边缘节点、光年梯、极连云、快狸、速界、可信云的 28 档公开打折前套餐放在同一张矩阵中横向核对。',
+    desc: '将光年梯、极连云、快狸、速界、边缘节点、可信云的 28 档公开打折前套餐放在同一张矩阵中横向核对。',
     link: '/comparison/six-brands-pricing',
   },
   {
-    title: '边缘节点 vs 光年梯 vs 极连云',
-    desc: '前三名热门品牌深度横评：精简月付、全周期灵活组合与大流量单价优势怎么选？',
+    title: '光年梯 vs 极连云 vs 快狸（前三名横评）',
+    desc: '从稳定性、线路表现、速度体验、工单客服效率与年付/不限时性价比出发，讲清前三名怎么选。',
     link: '/comparison/top3-comparison',
   },
   {

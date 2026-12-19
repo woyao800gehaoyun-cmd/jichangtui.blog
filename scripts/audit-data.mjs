@@ -36,10 +36,13 @@ function main() {
   if (!Array.isArray(rankings.entries) || rankings.entries.length === 0) {
     errors.push('rankings.json: entries is empty')
   } else {
-    const first = rankings.entries.find((e) => e.rank === 1)
-    if (!first || first.brandId !== 'bianyuanjiedian') {
-      errors.push('rankings.json: rank #1 MUST be bianyuanjiedian (边缘节点)')
-    }
+    const expectedOrder = ['guangnianti', 'jilianyun', 'kuaili', 'sujie', 'bianyuanjiedian', 'kexinyun']
+    expectedOrder.forEach((brandId, idx) => {
+      const entry = rankings.entries.find((e) => e.rank === idx + 1)
+      if (!entry || entry.brandId !== brandId) {
+        errors.push(`rankings.json: rank #${idx + 1} MUST be ${brandId}`)
+      }
+    })
     for (const entry of rankings.entries) {
       if (!brands.has(entry.brandId)) {
         errors.push(`rankings.json references missing brandId: ${entry.brandId}`)

@@ -8,55 +8,257 @@ updatedAt: 2026-12-19
 
 # 2026—2027 机场客户端中心：全平台代理软件选择与配置总览
 
-> **核对说明**：资料核对日期：2026-12-19，具体版本号以官方 GitHub Release 或 App Store 实时页面为准。本中心只收录开源可查或主流官方应用商店发行的客户端，不提供第三方修改版安装包。
+> **版本与核对声明**：资料核对日期：2026-12-19，具体版本号以官方 Release 或 App Store 为准。本文仅介绍合法合规的开源及主流网络代理客户端配置思路与排错方法，不提供任何破解版、魔改版或来路不明的第三方打包下载。
 
-选择稳定的机场服务只是第一步，**客户端内核是否仍在维护、是否兼容现代协议（如 VLESS Reality、Hysteria2、TUIC）以及分流规则是否合理**，直接决定了日常使用体验。2026—2027 年，代理客户端生态已基本收敛到 **Mihomo（原 Clash.Meta）** 与 **sing-box** 两大现代内核，以及 Xray-core 生态。
+刚买完机场订阅，或者打算换一台新电脑、新手机的时候，最容易卡住的往往不是买套餐，而是“到底该装哪个客户端”。网上随便一搜，一会儿有人让你装 Clash for Windows，一会儿有人说早就停更了；一会儿又冒出来 Mihomo、sing-box、v2rayN、Shadowrocket、Stash、Quantumult X 一堆名字，新手看半小时直接头大。
 
-## 一、全平台主力客户端推荐速查表
+其实把底层逻辑理顺之后，选客户端一点都不复杂。你手里买的机场订阅，本质上是一份“服务器通讯录 + 分流说明书”，而客户端就是读懂这份说明书、帮你把流量按规则送出去的“调度员”。只要调度员和说明书的格式对得上，再结合你自己的系统平台和使用习惯，几分钟就能敲定最省心的组合。
 
-| 操作系统 | 新手首选 | 进阶 / 极客首选 | 核心协议兼容 | 专题入口 |
+这篇总览页就是按真实买家的日常路径来整理的：先帮你一分钟看懂五大平台该选谁，再把“内核 vs 壳子”“订阅格式怎么匹配”“系统代理和 TUN 到底开哪个”“规则模式和全局模式有什么坑”这些绕不开的核心概念讲透，最后附上跨平台避坑排查表和搭配机场的实用建议。
+
+---
+
+## 一、一分钟全平台选型速查表（直接照着抄作业）
+
+如果你不想先研究底层原理，只想赶紧把电脑和手机都配通，先看下面这张表。这是 2026—2027 年各平台社区维护最稳、踩坑率最低的主流组合：
+
+| 使用平台 | 新手首选（省心稳妥） | 进阶/备选方案 | 常见避坑提醒 | 对应教程入口 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Windows** | [Clash Verge Rev](/clients/windows/clash-verge-rev) | [v2rayN](/clients/windows/v2rayn) | SS / VMess / VLESS / Trojan / Hysteria2 / TUIC | [Windows 指南](/clients/windows/) |
-| **macOS** | [Clash Verge Rev Mac](/clients/macos/clash-verge-rev-mac) | [Stash](/clients/macos/stash-mac) / [sing-box](/clients/macos/sing-box-mac) | 全面支持 Clash YAML 与 sing-box JSON | [macOS 指南](/clients/macos/) |
-| **Android** | [v2rayNG](/clients/android/v2rayng) | [Clash Meta / FlClash](/clients/android/clash-meta) / [sing-box](/clients/android/sing-box-android) | 主流通用订阅与 Clash 订阅 | [Android 指南](/clients/android/) |
-| **iOS / iPadOS** | [Shadowrocket 小火箭](/clients/ios/shadowrocket) | [Stash](/clients/ios/stash) / [Quantumult X](/clients/ios/quantumult-x) | 全协议兼容（需非国区 Apple ID） | [iOS 指南](/clients/ios/) |
-| **Linux** | [Mihomo Linux](/clients/linux/mihomo-linux) | [sing-box Linux](/clients/linux/sing-box) | 原生守护进程、TUN 与透明代理 | [Linux 指南](/clients/linux/) |
+| **Windows 10/11** | **Clash Verge Rev**（内置 Mihomo 内核，开源免费） | **v2rayN**（支持 Xray / sing-box 多内核切换） | **不要再装 Clash for Windows（CFW）**，它早已归档停更，既不支持新协议也存在历史安全风险 | [Windows 客户端指南](/clients/windows/) |
+| **macOS（M 系列 / Intel）** | **Clash Verge Rev Mac**（免费开源，界面直观） | **Stash Mac**（付费原生、支持 iCloud 同步） / **sing-box**（轻量原生与命令行） | 下载时分清 Apple Silicon（aarch64/arm64）和 Intel（x64），首次打开可能被 Gatekeeper 拦截需手动放行 | [Mac 客户端指南](/clients/macos/) |
+| **Android（鸿蒙兼容）** | **FlClash / Clash Meta for Android**（规则分流顺手） | **v2rayNG**（极简轻巧） / **sing-box for Android** | 务必去 GitHub 官方仓库下安装包，别在来路不明的“下载站”下带广告甚至带木马的 repack 包 | [Android 客户端指南](/clients/android/) |
+| **iOS / iPadOS** | **Shadowrocket（小火箭）**（门槛低、几乎全机场兼容） | **Stash**（Clash 生态原生同步） / **Quantumult X**（深度脚本与重写） | 国区 App Store 已下架，必须使用**非国区 Apple ID**（如美区、港区）自行购买，切勿在“设置”里登录共享账号防锁机 | [iOS 客户端指南](/clients/ios/) |
+| **Linux（桌面 / 服务器）** | **Mihomo（Clash.Meta）** 或 **sing-box** | 桌面端也可用 Clash Verge Rev 的 `.deb` / `.AppImage` | 服务器端通常用 systemd 守护进程跑配置，注意本地回环端口与防火墙规则，别把代理端口直接暴露在公网上 | [Linux 客户端指南](/clients/linux/) |
 
-## 二、按平台进入详细教程
+很多人的常见误区是“听说某个软件很厉害，不管自己什么需求硬去折腾”。其实真没必要：
+- **只想刷网页、查资料、用 AI 工具、看 4K 视频**：Windows 和 Mac 直接用 **Clash Verge Rev**，手机端安卓用 **FlClash / v2rayNG**，iPhone 用 **Shadowrocket**，全套配完半小时搞定。
+- **平时写代码，经常开 Git、npm、pip、Docker、WSL2 或终端工具**：Windows 端在 Clash Verge Rev 里配好 **Service Mode + TUN**，或者干脆配合 [Windows 订阅与分流进阶指南](/clients/windows/subscription-guide) 配置终端环境变量；Mac 端用 Clash Verge Rev 增强模式或 **sing-box**。
+- **苹果全家桶（Mac + iPhone + iPad），讨厌每台设备单独倒腾配置**：可以考虑 **Stash** 的 macOS + iOS 组合，订阅和自定义规则通过 iCloud 自动同步，体验非常贴近苹果原生软件。
 
-### 1. Windows 客户端
-- [Windows 机场客户端选择指南](/clients/windows/)：对比 Clash Verge Rev、v2rayN 与已归档的 Clash for Windows。
-- [Clash Verge Rev 完整教程](/clients/windows/clash-verge-rev)：基于 Mihomo 内核的现代开源跨平台客户端。
-- [v2rayN 订阅导入教程](/clients/windows/v2rayn)：老牌 Xray / sing-box 多核调度工具，兼容性极强。
-- [Clash for Windows 现状与迁移](/clients/windows/clash-for-windows)：停更说明与安全迁移到 Clash Verge Rev 的步骤。
-- [Windows 订阅配置与分流](/clients/windows/subscription-guide)：系统代理、TUN 模式与绕过局域网配置要点。
+---
 
-### 2. macOS 客户端
-- [Mac 机场客户端使用指南](/clients/macos/)：Apple Silicon（M 系列）与 Intel Mac 选型建议。
-- [Clash Verge Rev Mac 教程](/clients/macos/clash-verge-rev-mac)：免费开源、免费支持 TUN 增强模式。
-- [macOS 订阅导入与 Stash 指南](/clients/macos/stash-mac)：与 iOS iCloud 配置同步的原生体验方案。
-- [sing-box Mac 配置方法](/clients/macos/sing-box-mac)：原生 Apple 客户端与命令行内核部署。
+## 二、先搞懂两个底层概念：客户端“壳子”和代理“内核”
 
-### 3. Android 客户端
-- [安卓机场客户端选择指南](/clients/android/)：省电策略、后台保活与分应用代理说明。
-- [v2rayNG 订阅导入教程](/clients/android/v2rayng)：轻量稳定、通用订阅一键导入。
-- [Clash Meta / FlClash 安卓教程](/clients/android/clash-meta)：完整兼容机场 Clash YAML 规则集。
-- [sing-box 安卓配置指南](/clients/android/sing-box-android)：适合需要 Hysteria2/TUIC 与多端统一 JSON 配置的用户。
+为什么同一个“Clash”名字下面，会有 Clash Verge Rev、FlClash、Mihomo Party、Stash 一大堆软件？搞明白“壳子（GUI）”和“内核（Core）”的分工，以后看任何教程都不会晕。
 
-### 4. iOS 客户端
-- [iOS / iPhone 机场客户端指南](/clients/ios/)：美区 Apple ID 准备、三款主流付费软件对比。
-- [Shadowrocket 小火箭教程](/clients/ios/shadowrocket)：性价比最高、几乎所有机场一键适配。
-- [Quantumult X 使用指南](/clients/ios/quantumult-x)：擅长分流、重写（Rewrite）与脚本扩展。
-- [Stash 订阅导入教程](/clients/ios/stash)：原生兼容 Clash 规则语法，桌面到手机零迁移成本。
+### 1. 内核（Core）才是真正干活的引擎
 
-### 5. Linux 客户端
-- [Linux 机场使用指南](/clients/linux/)：桌面发行版与无头服务器（Headless Server）的代理部署差异。
-- [sing-box Linux 客户端配置](/clients/linux/sing-box)：systemd 服务化运行与 TUN 路由接管。
-- [Mihomo / Clash Linux 配置](/clients/linux/mihomo-linux)：配合 Web 面板（Metacubexd / Yacd）远程管理节点。
-- [Ubuntu 网络代理使用指南](/clients/linux/ubuntu-proxy)：GNOME 系统代理、终端环境变量与 apt/docker 代理设置。
+你可以把代理客户端想象成一辆汽车：
+- **内核（Core）** 就是发动机，负责加密解密数据包、和远端机场节点握手、解析 DNS、按分流规则决定哪些网站直连、哪些网站走代理。
+- **客户端界面（GUI 壳子）** 就是方向盘、仪表盘和中控屏幕，负责让你点几下鼠标就能导入订阅、测速、切节点、开关系统代理。
 
-## 三、核心生态与排错延伸阅读
+到了 2026—2027 年，市面上几乎所有主流客户端底层都收敛到了三大内核阵营：
 
-- 想理清 Clash 原版、Clash.Meta（Mihomo）与各类 GUI 的关系，请阅读 [Clash 生态客户端中心](/clients/clash)。
-- 导入订阅时遇到解析报错、节点为空或无法更新，请查阅 [机场订阅怎么导入全攻略](/guides/subscription-import) 与 [机场订阅失效怎么办？排查指南](/guides/subscription-failed)。
-- 尚未选购订阅服务？可先查看 [2026—2027 机场推荐排行榜](/ranking/) 与 [全部机场数据库](/airport/)。
+1. **Mihomo（原名 Clash.Meta）**：原版 Clash 停更后，由开源社区接手并发展壮大的主力内核。它完全兼容传统的 Clash YAML 订阅格式，同时补齐了 VLESS、Reality、Hysteria2、TUIC 等新一代协议支持。Windows/Mac 上的 Clash Verge Rev、安卓上的 FlClash 和 CMFA、Linux 下的 Mihomo 服务，肚子里装的都是它。如果你想系统了解这套生态，可以单独看 [Clash 生态客户端中心](/clients/clash)。
+2. **Xray-core / V2Ray-core**：老牌稳定、社区积累极深，对 VMess、VLESS、Trojan、Shadowsocks 等协议支持成熟，尤其在 VLESS + XTLS-Vision / Reality 路线下表现扎实。Windows 上的 [v2rayN](/clients/windows/v2rayn) 和安卓上的 [v2rayNG](/clients/android/v2rayng) 长期以它为默认核心。
+3. **sing-box**：新一代统一代理平台，代码精简、内存占用低、跨平台原生化程度高，同时支持几乎所有主流协议，而且在 TUN 虚拟网卡、DNS 分流和路由规则灵活性上非常强。现在不仅有独立的官方客户端（如 [sing-box Mac](/clients/macos/sing-box-mac)、[sing-box Android](/clients/android/sing-box-android)、[sing-box Linux](/clients/linux/sing-box)），连 v2rayN 也能一键切换用它当内核。关于 Mihomo 和 sing-box 的详细差异，可以参考 [sing-box 与 Mihomo 对比](/protocols/sing-box-vs-mihomo)。
+
+### 2. 为什么老软件必须淘汰？
+
+经常有朋友说：“我三年前装的 Clash for Windows 还能打开，是不是就不用换了？”真不建议继续硬撑。
+第一，机场这两年为了应对晚高峰干扰和运营商限速，已经大规模部署了 **Hysteria2**、**VLESS-Reality**、**TUIC** 等新协议。老旧内核压根不认识这些字段，轻则导入订阅直接报 YAML 语法错误，重则把一大半优质节点静默过滤掉，你以为机场节点少、速度慢，其实是旧客户端把好节点全扔了。
+第二，早已归档停更的客户端不会再修安全漏洞。像 Clash for Windows 历史上就曾出现过渲染层远程代码执行等高危隐患，继续用老版本相当于给电脑留了一扇不上锁的窗户。如果你还在用 CFW，建议按 [Clash for Windows 现状与安全迁移指南](/clients/windows/clash-for-windows) 一步步把订阅和规则搬出来。
+
+---
+
+## 三、订阅链接怎么选？别把格式张冠李戴了
+
+后台买完套餐后，打开机场的“仪表盘”或“一键订阅”页面，通常会看到三四个不同的复制按钮：Clash 订阅、v2ray/通用订阅、Shadowrocket 订阅、sing-box 订阅。新手最常犯的错误就是随便点一个复制，结果贴进客户端报错。
+
+### 常见订阅格式与客户端对应表
+
+| 订阅类型 | 典型内容特征 | 适配客户端 | 贴错后的典型报错 |
+| :--- | :--- | :--- | :--- |
+| **Clash / Mihomo 订阅** | 完整的 YAML 文本，自带 `proxies`、`proxy-groups`、`rules` 分流规则 | Clash Verge Rev、Stash、FlClash、Clash Meta、Mihomo Linux | 贴进 v2rayN 会解析失败或节点为 0；贴进 sing-box 报 JSON 解析错误 |
+| **通用 Base64 / v2ray 订阅** | 一串加密编码后的节点链接列表（`vmess://`、`vless://`、`ss://`、`trojan://`），通常不自带复杂规则 | v2rayN、v2rayNG、Shadowrocket | 贴进 Clash Verge Rev 会提示 `YAML parse error` 或 `invalid config` |
+| **sing-box 订阅** | 结构化的 JSON 配置文件（包含 `inbounds`、`outbounds`、`route`） | sing-box（Mac / iOS / Android / Linux）、部分支持 sing-box 模式的客户端 | 贴进 Clash 系客户端无法识别 |
+| **Quantumult X 订阅** | QX 专属节点与分流重写格式 | iOS 端 Quantumult X | 贴进其他客户端通常无法直接使用 |
+
+### 一个实用的排查小技巧：自适应 User-Agent
+
+现在很多机场为了省事，后台只提供一个“通用订阅链接”，它靠识别客户端发过去的 `User-Agent`（比如 `clash-verge`、`ClashMeta`、`v2rayN`、`Shadowrocket`）来自动下发对应格式的文件。
+
+听起来很智能，但实际使用时有两个小坑要注意：
+1. **别用浏览器直接打开订阅链接后再复制网页文字**，因为浏览器的 User-Agent 会让机场吐出 Base64 节点串，哪怕你本来要的是 Clash YAML，复制出来的也是错格式。正确做法永远是在机场后台点“复制订阅链接”，再直接贴到客户端的导入框里。
+2. **如果导入失败，看看是不是被旧代理挡住了**。比如你刚装完新软件，或者旧软件异常退出没清空系统代理，此时客户端去拉取订阅链接时，请求被送到了一个早就关闭的本地端口（比如 `127.0.0.1:7890`），当然会报 `Failed to fetch` 或 `connection refused`。导入新订阅前，养成先关闭“系统代理”的习惯，能省掉一半莫名其妙的报错。更多排错细节可参考 [订阅链接导入失败排查指南](/guides/subscription-failed)。
+
+---
+
+## 四、五大平台客户端深度导览与选型建议
+
+下面按操作系统拆开讲讲各自的真实体验和注意点，方便你根据手头的设备对号入座。
+
+### 1. Windows 平台：Clash Verge Rev 为绝对主力，v2rayN 是极佳备选
+
+Windows 是国内用户基数最大、环境也最复杂的平台。从 Windows 10 到 Windows 11，加上各种国产安全软件、校园网认证客户端、企业 VPN、WSL2 虚拟机，网络栈很容易互相打架。
+
+- **如果你是普通用户或中轻度开发者**：直接上 [Clash Verge Rev Windows 版](/clients/windows/clash-verge-rev)。它基于 Tauri 构建，内存占用比早年的 Electron 应用轻得多，原生内置 Mihomo 内核，支持中文界面、一键安装服务模式开启 TUN、可视化编辑覆写规则（Script/Merge），几乎覆盖了 95% 的日常需求。
+- **如果你习惯极简列表、喜欢自己拼装节点或切换 Xray/sing-box 内核**：选 [v2rayN](/clients/windows/v2rayn)。它不依赖机场的 YAML 规则，自带国内直连/绕过局域网路由集，非常适合手里同时有好几个零散节点、或者机场只提供通用订阅的用户。
+- **如果你是从老工具转过来**：先看 [Windows 机场客户端选择指南](/clients/windows/) 做对比，需要处理终端 Git、Python、PowerShell、WSL2 代理问题的，务必收藏 [Windows 订阅配置与分流指南](/clients/windows/subscription-guide)。
+
+### 2. macOS 平台：分清芯片架构，开源与原生体验各取所需
+
+Mac 用户的最大痛点通常有两个：一是刚买 M1/M2/M3/M4 芯片的电脑，误下了 Intel（x64）安装包，虽然 Rosetta 2 能勉强跑，但耗电高、偶发卡顿；二是 macOS 的 Gatekeeper 安全机制极其严格，GitHub 开源软件没有苹果企业签名，双击打开经常直接弹窗说“已损坏，无法打开”。
+
+- **免费开源首选**：[Clash Verge Rev Mac 版](/clients/macos/clash-verge-rev-mac)。和 Windows 版操作逻辑完全一致，装好后用一条 `xattr -cr` 命令解除隔离属性就能丝滑运行，支持系统代理和增强模式（TUN）。
+- **追求极致原生手感与苹果多端同步**：[Stash Mac](/clients/macos/stash-mac)。它是付费软件，但菜单栏交互、电量控制、规则引擎以及和 iOS 版 Stash 的 iCloud 同步都做得很细腻，适合主力机就是 MacBook 且每天重度依赖代理的上班族。
+- **极客与轻量主义者**：[sing-box Mac](/clients/macos/sing-box-mac)。既可以直接从 Mac App Store 或官方渠道装图形化客户端（SFM），也可以用 Homebrew 在终端里以守护服务跑，内存占用极低，适合长期挂机跑开发环境的同学。
+- 完整横向对比请直达 [Mac 机场客户端使用指南](/clients/macos/)。
+
+### 3. Android 平台：避开第三方下载站，注意电池优化杀后台
+
+安卓端生态百花齐放，但最大的问题是“假冒官网”和“系统杀后台”。很多手机厂商（小米、华为、OPPO、vivo）自带的省电策略会在锁屏十分钟后把代理进程干掉，导致微信正常但 Telegram 或网页断连。
+
+- **规则分流党**：优先选基于 Mihomo 内核的 [FlClash 或 Clash Meta for Android](/clients/android/clash-meta)，直接复用电脑端的 Clash 订阅，策略组和自动测速逻辑一模一样。
+- **轻巧省电党**：选 [v2rayNG](/clients/android/v2rayng)，安装包小、逻辑直白、几乎不挑机场，老旧备用机也能流畅跑。
+- **新协议尝鲜与低内存需求**：选 [sing-box Android](/clients/android/sing-box-android)。
+- 详细配置与防杀后台设置见 [Android 客户端总览](/clients/android/)。
+
+### 4. iOS / iPadOS 平台：买对一次，稳定用好几年
+
+iPhone 和 iPad 的系统沙盒机制决定了你无法像安卓那样随便下安装包，所有代理工具都通过系统级 `NEPacketTunnelProvider`（也就是你在设置里看到的 VPN 图标）接管流量，整体稳定性反而比安卓高不少。
+
+- **入门必买**：[Shadowrocket（小火箭）](/clients/ios/shadowrocket)。价格门槛低、支持几乎所有协议和订阅格式，自带连通性测试和简单分流，新手买它基本不会错。
+- **Clash 生态深度用户**：[Stash iOS](/clients/ios/stash)。直接完整解析 Clash YAML，不用再重新折腾规则，配合 Mac 版还能同步配置。
+- **进阶玩家与脚本爱好者**：[Quantumult X](/clients/ios/quantumult-x)。强在分流精细度、重写（Rewrite）和自定义脚本，但上手门槛比小火箭高一截。
+- 购买外区账号注意事项和三款软件对比见 [iOS 客户端总览](/clients/ios/)。
+
+### 5. Linux 平台：桌面和服务器分开对待
+
+Linux 用户一般分两类：一类是用 Ubuntu / Arch / Fedora 当日常桌面系统，另一类是在无图形界面的云服务器或软路由、开发机上挂代理拉代码、拉 Docker 镜像。
+
+- 桌面端可以直接装 Clash Verge Rev 的 Linux 包，或者按 [Ubuntu 代理配置指南](/clients/linux/ubuntu-proxy) 配合 GNOME/KDE 系统代理设置。
+- 命令行和无头服务器环境，首选 [Mihomo Linux 部署](/clients/linux/mihomo-linux) 或 [sing-box Linux 配置](/clients/linux/sing-box)，配合 `systemd` 开机自启，再通过本地混合端口给 `git`、`curl`、`apt`、`docker` 指定代理，稳定又省内存。
+
+---
+
+## 五、系统代理 vs TUN 虚拟网卡：到底该开哪一个？
+
+这是所有桌面端用户（Windows、Mac、Linux）问得最多的问题。很多人听人说“TUN 模式更强”，于是刚装好软件就把系统代理和 TUN 一起打开，结果发现电脑反而变卡、局域网打印机连不上、甚至网银客户端闪退。
+
+把两者的工作原理用大白话说清楚，你就知道什么时候该开谁了：
+
+### 1. 系统代理（System Proxy）是什么？
+
+开启系统代理后，客户端只是在操作系统的网络设置里写了一条“告示”：*“各位浏览器和应用，如果有 HTTP/HTTPS 或 SOCKS5 流量，请先发到本机 `127.0.0.1:7897`（端口号视软件而定）。”*
+
+- **优点**：对系统改动极小，不需要管理员权限，不会创建虚拟网卡，耗电低、开销小，随时开关都不影响底层网络接口。
+- **缺点**：这条“告示”不是强制的。Chrome、Edge、Safari、Firefox 等主流浏览器都很听话，但终端命令行（PowerShell、CMD、Git Bash）、部分游戏客户端、Electron 老版本软件、WSL2 子系统以及一些 UWP 应用**根本不看系统代理**，它们会直接走本地宽带直连出去，结果就是“浏览器能上 Google，终端里 `git clone` 却超时”。
+
+### 2. TUN 模式（虚拟网卡 / 增强模式）是什么？
+
+开启 TUN 模式后，客户端会在系统里装一块虚拟网卡，把本机的默认路由指向这块虚拟网卡。从此电脑发出去的**几乎所有 TCP/UDP 数据包**，不管应用听不听系统代理的“告示”，都会在操作系统网络层被强行拦下来，交由客户端内核根据分流规则处理。
+
+- **优点**：接管彻底。终端命令行、Docker、游戏联机、不遵循系统代理的桌面软件（比如部分独立 AI 客户端、Discord 语音、SSH 工具）统统能按规则分流。
+- **缺点**：需要管理员权限（Windows 需装 Service Mode，macOS 需授权系统扩展或密码提权）；对 CPU 略有一点额外转发开销；如果配置不当，容易和公司 VPN（如 Cisco AnyConnect、GlobalProtect、EasyConnect）、网游加速器或局域网 NAS 访问产生路由冲突。
+
+### 3. 给普通买家的黄金搭配法则
+
+- **日常办公、刷网页、看视频、用网页版 AI**：**只开系统代理，关闭 TUN**。最稳、最省电、不和公司软件打架。
+- **开发调试、终端拉包、玩外服联机、用独立客户端**：**开启 TUN 模式，同时关闭系统代理**（避免部分应用既走系统代理又撞进 TUN 引发重复处理或回环异常）。
+- **切换回公司内网 VPN 或使用国内网银 U 盾时**：**先彻底关闭 TUN 和系统代理**，等办完事再开。
+
+---
+
+## 六、规则模式、全局模式与直连模式：别再无脑开全局了
+
+客户端主界面顶部通常都有三个模式按钮：**规则（Rule）**、**全局（Global）**、**直连（Direct）**。
+
+很多新手觉得“全局模式听起来更稳，所有流量都走代理肯定不会漏”，结果一开全局，问题全来了：
+1. **国内网站和 App 集体变慢**：你刷个淘宝、看个 B 站、发个微信文件，数据包本来就在国内机房几十毫秒直达，开了全局却要先绕去香港、日本或新加坡节点，再绕回国内服务器，延迟翻倍不说，还白白消耗你花钱买的机场流量。
+2. **触发国内平台风控**：支付宝、网银、12306、微信支付看到你的登录 IP 突然跳到了海外机房，轻则弹出繁琐的人脸/短信验证，重则暂时限制敏感操作。
+3. **流量消耗暴增**：系统后台自动更新、云盘同步、高清视频缓存全走代理通道，原本够用一个月的 100G 流量，开着全局下载几个大文件两天就能见底。
+
+### 正确的日常姿势
+
+- **95% 的时间保持「规则（Rule）」模式**：国内域名、国内 IP 段、局域网地址自动直连，不扣机场流量也不降速；海外网站、AI 服务、GitHub、流媒体自动走代理节点。
+- **什么时候临时切「全局（Global）」？** 只有当你遇到某个冷门海外小众网站没有被收录进分流规则里、或者排查是不是规则写错了导致打不开时，临时切一下全局验证。验证完要么把该域名加进自定义规则，要么切回规则模式。
+- **什么时候用「直连（Direct）」？** 临时需要全本机直连测本地宽带速度、或者用国内网银/政企系统，但又不想退出客户端时，切直连比彻底关软件更快。
+
+---
+
+## 七、DNS 泄露、Fake-IP 与分流避坑常识
+
+稍微用过一段时间后，你可能会在教程或客户端日志里看到 `fake-ip`、`redir-host`、`DNS 泄露` 这几个词。不用被术语吓到，抓重点理解就行：
+
+1. **什么是 DNS 泄露？**
+   简单说，就是你的网页内容虽然走了海外节点，但“把域名翻译成 IP 地址”这一步（DNS 查询）却偷偷走了国内本地运营商的 DNS。这不仅可能导致部分海外域名被返回错误解析结果（俗称 DNS 污染），还会让某些对地区敏感的流媒体或 AI 服务察觉到你的真实位置。
+2. **Fake-IP 模式为什么是现在的主流？**
+   在 Clash Verge Rev、Stash、sing-box 的默认增强配置里，通常采用 `fake-ip` 模式（常见特征是你在终端 `ping google.com` 时，返回的 IP 是 `198.18.x.x`）。它的好处是响应极快、能有效防止本地 DNS 泄露，且能准确拿到真实域名去做分流判断。
+   - **唯一的小缺点**：如果你需要用国内某些特定内网域名、或者用 ping 出来的真实 IP 去排查连通性，`fake-ip` 可能会干扰判断。遇到这种情况，把对应内网域名加进 `fake-ip-filter` 白名单即可，完全不用因噎废食把整个 fake-ip 关掉。
+3. **局域网与公司内网绕过**
+   不管开系统代理还是 TUN，一定要确保 `127.0.0.1`、`localhost`、`10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16` 这些私网段在绕过列表里。否则家里连路由器后台、NAS 共享文件夹或公司 OA 系统时，会直接转圈打不开。
+
+---
+
+## 八、全平台通用故障速查表（遇到连不上先照表排）
+
+不管你用的是 Windows、Mac 还是手机，90% 的“连不上网”都逃不出下面这 8 种情况。按顺序排查，通常 3 分钟内就能定位根因：
+
+| 故障现象 / 报错信息 | 最常见原因 | 一步到位解决动作 |
+| :--- | :--- | :--- |
+| 导入订阅报 `Failed to fetch` / `timeout` / `EOF` | 1. 本地残留了失效的系统代理端口<br>2. 机场默认订阅域名在当前宽带下被干扰 | 先关闭系统代理再试；若仍超时，在机场后台复制**备用订阅域名**，或先用手机热点导入一次 |
+| 导入订阅报 `YAML parse error` / 节点数为 0 | 复制错了订阅格式（比如把通用 Base64 贴进了 Clash 客户端） | 回到机场后台确认复制的是对应客户端的专用订阅链接，切勿用浏览器打开链接后再复制源码 |
+| 订阅导入成功，但全部节点延迟显示 `Timeout` | 1. 电脑/手机系统时间偏差超过 90 秒<br>2. 机场套餐已过期或流量已用尽<br>3. 订阅太久没更新，节点 IP 已更换 | 开启系统“自动设置时间”；登录机场后台确认套餐剩余流量和到期日；点击刷新订阅 |
+| 节点测速有绿色延迟，但浏览器所有网页都打不开 | 1. 没打开“系统代理”开关<br>2. 策略组误选了 `REJECT` 或失效节点<br>3. 浏览器装了 SwitchyOmega 等代理插件把端口指错了 | 检查客户端“系统代理”是否亮起；确认策略组选在可用节点或自动选择；临时禁用浏览器代理扩展测试 |
+| 海外网站能打开，但国内网站（淘宝/微信/银行）巨慢或打不开 | 误开了 **全局（Global）** 模式，或者系统代理绕过列表被清空 | 将模式切回 **规则（Rule）**；检查绕过列表是否包含国内局域网段 |
+| 浏览器正常，但 Git / npm / pip / 终端命令超时 | 仅开了系统代理，终端默认不走系统代理 | 在客户端开启 **TUN 模式**，或在终端里手动设置 `http_proxy` / `https_proxy` 指向本地混合端口 |
+| 开启 TUN 模式失败或开关自动弹回 | 1. Windows 未安装 Service Mode 或无管理员权限<br>2. 与其他 VPN / 加速器虚拟网卡冲突 | 先退出其他 VPN 和网游加速器；Windows 在设置中安装并启动 Service Mode，macOS 授权系统扩展权限 |
+| 电脑关机重启后，没开代理软件却上不了任何网 | 上次关机前异常退出客户端，系统代理残留指向已关闭的本地端口 | 打开系统网络设置，手动关闭“使用代理服务器”，或重新打开客户端正常开关一次系统代理再退出 |
+
+如果按表排查后依然卡住，建议进一步查看 [机场节点连接失败排查手册](/knowledge/connection-troubleshooting) 和 [Clash 订阅更新失败处理](/knowledge/clash-subscription-update)。
+
+---
+
+## 九、多设备同时使用时的 4 个实用习惯
+
+现在大家手里基本都不止一台设备，电脑一台、手机一台、平板可能还有一台。多端一起用机场订阅时，有四个习惯能让体验稳很多：
+
+1. **别把同一份订阅链接发给陌生人或贴在公开群里**：订阅链接本身就包含你的鉴权密钥（Token），泄露了等于把自己的流量密码交给了别人。如果不小心泄露，第一时间去机场后台点“重置订阅链接”，然后重新导入自己的设备。
+2. **给每台设备设置合理的自动更新间隔**：建议设为 **12 小时或 24 小时**自动更新一次。间隔太短（比如每 10 分钟）没必要，还容易触发机场接口限流；完全不更新的话，机场换了中转入口你这边就会突然全红断连。
+3. **留意机场的同时在线设备数与 IP 限制**：部分套餐不限制设备数，但有些会限制同时在线 IP 数量。家里电脑手机连同一个 Wi-Fi 出口通常只算 1 个公网 IP，但如果你把订阅同时挂在公司电脑、家里电脑、手机流量和海外云服务器上，就可能触发并发限制。具体选购注意可看 [多设备同时使用机场指南](/guides/multi-device-usage)。
+4. **重要工作期备一条“不限时”或“低价年付”第二订阅**：没有任何一家机场能保证一年 365 天零维护。平时主力订阅用来刷视频、查资料，客户端里再多导入一条不限时流量包当备胎——主力一旦临时维护，在客户端订阅列表里点一下切换，10 秒恢复工作，完全不耽误事。
+
+---
+
+## 十、常见问题 FAQ
+
+### Q1：免费开源客户端安全吗？为什么 Windows 和 Mac 会报风险？
+只要是从官方 GitHub 仓库或官方应用商店下载的主流开源客户端（如 Clash Verge Rev、v2rayN、sing-box、v2rayNG），代码都是公开可审计的。Windows SmartScreen 和 macOS Gatekeeper 弹出“未知开发者”警告，仅仅是因为开源作者没有每年花钱购买商业代码签名证书，并不是软件本身带毒。但前提是**务必核对官方来源**，千万别在搜索引擎前几条广告里的“中文高速下载站”下安装包。
+
+### Q2：一个客户端里可以同时导入多家机场的订阅吗？
+完全可以。无论是 Clash Verge Rev、v2rayN、Stash 还是 Shadowrocket，都支持同时保存多份订阅配置。日常只激活主力机场那一份，需要应急时点一下另一份订阅卡片就能无缝切换，互不干扰。
+
+### Q3：为什么同一个机场节点，手机上很快，电脑上却很慢？
+常见原因有三个：一是手机走 5G/4G 流量、电脑走家庭宽带，两家运营商对机场入口线路的路由质量完全不同（比如移动走某个入口飞快，电信晚高峰却拥堵）；二是电脑端开了全局模式或者同时挂着其他加速软件/杀毒软件做流量扫描；三是电脑端客户端选了不同的节点或旧内核协议。先让电脑和手机连同一个 Wi-Fi、选中同一个节点对比，就能立刻分清是宽带问题还是客户端配置问题。
+
+### Q4：延迟（ms）越低的节点一定越快吗？
+不一定。延迟只代表“打个招呼来回要多久”，不代表“水管有多粗”。有些香港直连节点延迟只有 35ms，但晚高峰拥堵严重，实际看视频只能跑 2Mbps；而某些日本或新加坡优质线路延迟 70ms，实际下载却能稳定拉满宽带。挑节点时，先看延迟是不是合理，再实际打开常去的网站或 4K 视频测一下吞吐稳定性，比光盯着数字靠谱得多。
+
+### Q5：装完客户端后，原来用的国内网游加速器或公司 VPN 还能用吗？
+可以共存，但**不要同时开启**。两者都可能会改写系统路由表或创建虚拟网卡，同时开极易引发断网或延迟飙升。养成“用谁开谁、不用先关”的习惯即可。
+
+---
+
+## 十一、关联机场选择指南（2026—2027 新版推荐顺序）
+
+选好了顺手的客户端，接下来就是配一条订阅稳定、计费透明、各平台格式支持完善的机场。结合截至 **2026-12-19** 的公开报价与套餐结构（以下价格均为**打折前公开标价**，下单结算页填入对应优惠码后以实时应付金额为准），我们按综合推荐顺序整理了六家收录品牌，方便你直接对照自己的流量和预算做决定：
+
+| 推荐顺位 | 机场品牌 | 核心定位与亮点 | 起步档位与特色方案（打折前） | 结算优惠码 | 档案与深度评测 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **#1** | **[光年梯](/airport/guangnianti)** | **全周期覆盖 · 综合首选** | 月付 ¥18/120G 起；另有 **¥89/年**（50G/月，年累计 600G）及 **¥89/200G 不限时** | `GNT80` | [品牌档案](/airport/guangnianti) · [评测](/review/guangnianti) |
+| **#2** | **[极连云](/airport/jilianyun)** | **大流量高性价比 · 重度优选** | 月付 ¥18/100G 起；**¥96/年**（60G/月）；高流量档 500G 仅 ¥60、1T 仅 ¥122 | `JLY888` | [品牌档案](/airport/jilianyun) · [评测](/review/jilianyun) |
+| **#3** | **[快狸](/airport/kuaili)** | **低门槛试水 · 中档甜点** | ¥15/月 50G 起步；灵狸档 **¥35/250G** 适合中高月耗 | `kl888` | [品牌档案](/airport/kuaili) · [评测](/review/kuaili) |
+| **#4** | **[速界](/airport/sujie)** | **非整数冗余流量 · 缓解月底焦虑** | ¥15/月 50G 起步；提供 **¥25/130G**、¥50/260G、¥99/550G 冗余档位 | `sujie888` | [品牌档案](/airport/sujie) · [评测](/review/sujie) |
+| **#5** | **[边缘节点](/airport/bianyuanjiedian)** | **克制精简 · 固定月付** | 主打基础档 **¥25/月 100G**，无复杂促销套路 | `xk808` | [品牌档案](/airport/bianyuanjiedian) · [评测](/review/bianyuanjiedian) |
+| **#6** | **[可信云](/airport/kexinyun)** | **等比阶梯 · 超大月付封顶** | ¥15/月 60G 起步，基础版 ¥25/150G，等比延伸至 **1.2T/月（¥200）** | `kxy80` | [品牌档案](/airport/kexinyun) · [评测](/review/kexinyun) |
+
+**给不同用户的配对思路**：
+- **绝大多数个人用户（想一套方案用得省心）**：首选 **#1 光年梯**（优惠码 `GNT80`）。日常主力先从 ¥18/120G 月付试水，比常见 100G 档多 20G 缓冲；如果你平时用量轻，或者想给主力机场配一条全年不断档的应急备胎，它的 **¥89/年（每月 50G）** 和 **¥89/200G 不限时** 都是非常省心的选择。
+- **重度流量党（每月 400G–1T，常看 4K、拉大镜像、多端重度办公）**：重点看 **#2 极连云**（优惠码 `JLY888`）。500G/月 ¥60 和 1T/月 ¥122 的单价优势在六家里非常突出，轻度长期档也有 ¥96/年（60G/月）可选。
+- **预算敏感、想先花 ¥15 测测本地宽带兼容性**：可以从 **#3 快狸**（`kl888`，¥15/50G 起，中档 ¥35/250G 很甜）、**#4 速界**（`sujie888`，¥15/50G 起，130G/260G 冗余档很实用）或 **#6 可信云**（`kxy80`，¥15/60G 起步流量最高）切入。
+- **讨厌挑档位、只想固定月付 100G 省事**：直接看 **#5 边缘节点**（`xk808`，¥25/月 100G）。
+
+无论选哪一家，记住两条铁律：**第一，第一次合作永远先买一个月，在自己的家庭宽带和手机流量下实测一周晚高峰再考虑年付；第二，先按本中心对应平台把客户端装好，再下单复制订阅链接。**
+
+延伸阅读：[2026—2027 机场推荐排行榜](/ranking/) · [六家品牌套餐横向对比](/airport/packages) · [机场月付还是年付更划算？](/guides/monthly-vs-yearly)
