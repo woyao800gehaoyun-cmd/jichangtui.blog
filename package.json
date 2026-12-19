@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "sitemap": "node scripts/generate-sitemap.mjs",
     "indexnow": "node scripts/generate-indexnow.mjs",
+    "indexnow:dry": "node scripts/generate-indexnow.mjs --dry-run",
     "audit": "node scripts/audit-seo.mjs",
     "audit:content": "node scripts/audit-content.mjs",
     "audit:links": "node scripts/audit-links.mjs",
